@@ -5,31 +5,40 @@
   box-sizing: border-box;
 }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+}
 
 body {
   font-family: Arial, sans-serif;
-  background: #f4f5f7;
-  color: #142238;
+  background: #f5f5f5;
+  color: #172338;
 }
 
 .topbar {
   background: #101a2b;
   color: white;
   padding: 10px 6%;
+  display: flex;
+  justify-content: space-between;
   font-size: 11px;
-  letter-spacing: 2px;
+}
+
+.topbar a {
+  color: white;
+  text-decoration: none;
 }
 
 header {
+  background: white;
+  padding: 17px 6%;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 18px 6%;
-  background: white;
   position: sticky;
   top: 0;
-  z-index: 10;
+  z-index: 100;
+  box-shadow: 0 3px 15px #0001;
 }
 
 .brand {
@@ -39,241 +48,297 @@ header {
 }
 
 .logo {
-  background: linear-gradient(#17639a 33%, white 33% 66%, #d92c42 66%);
-  padding: 17px 12px;
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(#17639a 33%,white 33% 66%,#d92c42 66%);
+  display: grid;
+  place-items: center;
   font-weight: bold;
-  border-radius: 50%;
 }
 
-.brand h2 { font-size: 17px; }
-.brand small { font-size: 9px; letter-spacing: 2px; }
+.brand h2 {
+  font-size: 16px;
+}
+
+.brand small {
+  font-size: 9px;
+  letter-spacing: 2px;
+}
 
 nav {
   display: flex;
-  gap: 22px;
+  align-items: center;
+  gap: 20px;
 }
 
 nav a {
   text-decoration: none;
-  color: #142238;
+  color: #172338;
   font-size: 13px;
   font-weight: bold;
 }
 
-nav a:hover { color: #d92c42; }
+nav a:hover {
+  color: #d92c42;
+}
 
-button { cursor: pointer; }
+nav .join {
+  background: #d92c42;
+  color: white;
+  padding: 13px 17px;
+}
 
 #menuBtn {
   display: none;
-  border: 0;
   background: none;
+  border: none;
   font-size: 24px;
 }
 
-#language {
-  padding: 9px 12px;
-  background: white;
-  border: 1px solid #ddd;
-}
-
 .hero {
-  min-height: 590px;
-  background: linear-gradient(110deg,#101a2b,#173e62);
-  color: white;
-  padding: 100px 8%;
+  min-height: 570px;
+  background: #101a2b url("https://thefederal.com/h-upload/2026/03/29/606978-cms-ljk.jpg") center/cover no-repeat;
+  position: relative;
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  padding: 8%;
+  color: white;
 }
 
-.hero-content { max-width: 620px; }
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,#101a2bf5,#101a2b99);
+}
 
-.tag, .label {
-  color: #d92c42;
+.hero-content {
+  position: relative;
+  max-width: 650px;
+}
+
+.hero-content small,
+.heading small,
+.membership small {
+  color: #e34a5c;
   letter-spacing: 3px;
   font-size: 11px;
   font-weight: bold;
 }
 
 .hero h1 {
-  font-size: clamp(40px,6vw,75px);
-  line-height: 1.1;
+  font-size: clamp(48px,7vw,80px);
   margin: 25px 0;
+  line-height: 1.15;
 }
 
-.hero h1 span { color: #e34a5c; }
+.hero h1 span {
+  color: #e34a5c;
+}
 
-.hero-content p {
+.hero p {
+  color: #ddd;
   line-height: 1.8;
-  color: #c5d1de;
 }
 
 .btn {
   display: inline-block;
-  margin-top: 25px;
-  margin-right: 10px;
   background: #d92c42;
   color: white;
-  padding: 15px 24px;
+  padding: 15px 25px;
   text-decoration: none;
-  font-weight: bold;
+  margin-top: 25px;
   font-size: 12px;
-}
-
-.secondary {
-  background: transparent;
-  border: 1px solid white;
-}
-
-.hero-flag { text-align: center; }
-
-.flag {
-  width: 220px;
-  height: 140px;
-  display: grid;
-  place-items: center;
-  font-size: 30px;
   font-weight: bold;
-  color: #142238;
-  background: linear-gradient(#17639a 33%,white 33% 66%,#d92c42 66%);
 }
 
-.hero-flag h3 { margin-top: 18px; font-size: 13px; }
-.hero-flag small { color: #b9c5d2; }
-
-.about, .district, .news {
-  padding: 90px 8%;
+.leaders,
+.news,
+.gallery {
+  padding: 85px 8%;
+  background: white;
 }
 
-.about h2, .district h2, .news h2, .join h2 {
-  font-size: 42px;
-  margin: 20px 0;
+.heading {
+  margin-bottom: 35px;
 }
 
-.about h2 span { color: #d92c42; }
-
-.about p:not(.label) {
-  max-width: 750px;
-  line-height: 2;
-  color: #667386;
+.heading h2 {
+  font-size: 38px;
+  margin-top: 12px;
 }
 
-.leadership {
-  background: #101a2b;
-  color: white;
-  padding: 90px 8%;
-}
-
-.leader-box {
+.leader-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 50px;
-  align-items: center;
+  gap: 25px;
 }
 
-.leader-photo {
-  height: 320px;
-  display: grid;
-  place-items: center;
-  background: #203b56;
-  color: #c5d1de;
-  border: 1px solid #ffffff30;
+.leader-card {
+  background: #f0f2f5;
+  display: flex;
+  min-height: 280px;
 }
 
-.leader-box h2 {
-  font-size: 42px;
-  margin: 18px 0;
+.leader-card img {
+  width: 43%;
+  object-fit: cover;
+  object-position: center top;
 }
 
-.leader-box p {
-  color: #c5d1de;
+.leader-info {
+  padding: 25px 20px;
+  align-self: center;
+}
+
+.leader-info small {
+  color: #d92c42;
+  font-size: 9px;
+  font-weight: bold;
+}
+
+.leader-info h3 {
+  margin: 15px 0;
+  font-size: 21px;
+}
+
+.leader-info p {
+  font-size: 13px;
   line-height: 1.8;
+  color: #687587;
 }
 
-.district { background: #eceff2; }
+.leader-info a,
+.news-card a {
+  display: inline-block;
+  margin-top: 15px;
+  color: #d92c42;
+  font-size: 12px;
+  font-weight: bold;
+  text-decoration: none;
+}
 
-.cards {
+.district {
+  background: #edf0f3;
+  padding: 85px 8%;
+}
+
+.constituencies {
   display: grid;
   grid-template-columns: repeat(3,1fr);
-  gap: 15px;
-  margin-top: 35px;
+  gap: 12px;
 }
 
-.cards div {
+.constituencies div {
   background: white;
-  padding: 35px 20px;
-  font-size: 20px;
-  font-weight: bold;
+  padding: 30px;
   border-left: 4px solid #d92c42;
   transition: .3s;
 }
 
-.cards div:hover {
+.constituencies div:hover {
   background: #101a2b;
   color: white;
-  transform: translateY(-5px);
+}
+
+.constituencies b {
+  color: #d92c42;
+}
+
+.constituencies h3 {
+  margin-top: 15px;
+  font-size: 21px;
 }
 
 .news-card {
-  background: white;
-  padding: 35px;
-  border-left: 4px solid #d92c42;
-  margin-top: 25px;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  padding: 30px 0;
+  border-top: 1px solid #ddd;
+  border-bottom: 1px solid #ddd;
 }
 
-.news-card p { margin: 12px 0; color: #687587; }
-
-.news-card a {
-  color: #d92c42;
-  text-decoration: none;
+.news-label {
+  background: #101a2b;
+  color: white;
+  padding: 30px;
   font-weight: bold;
 }
 
-.join {
-  padding: 90px 8%;
-  background: #e3e8ed;
+.news-card p {
+  color: #687587;
+  margin-top: 10px;
 }
 
-.join form {
-  max-width: 520px;
-  background: white;
-  padding: 30px;
+.gallery {
+  background: #edf0f3;
 }
 
-.join input, .join select {
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 18px;
+}
+
+.gallery-grid a {
+  height: 240px;
+  position: relative;
+  overflow: hidden;
+}
+
+.gallery-grid img {
   width: 100%;
-  padding: 15px;
-  margin-bottom: 15px;
-  border: 1px solid #d5dbe2;
+  height: 100%;
+  object-fit: cover;
+  transition: .3s;
 }
 
-.join button {
-  width: 100%;
-  padding: 16px;
-  border: 0;
-  background: #d92c42;
+.gallery-grid a:hover img {
+  transform: scale(1.07);
+}
+
+.gallery-grid span {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20px;
   color: white;
   font-weight: bold;
+  background: linear-gradient(transparent,#000c);
 }
 
-.join small {
-  display: block;
-  margin-top: 12px;
-  color: #777;
+.membership {
+  padding: 75px 8%;
+  background: #101a2b;
+  color: white;
+}
+
+.membership h2 {
+  font-size: 42px;
+  margin: 18px 0;
+}
+
+.membership p {
+  color: #ccd3dd;
+  line-height: 1.8;
 }
 
 footer {
-  background: #101a2b;
-  color: white;
   padding: 45px 8%;
+  background: #080f1b;
+  color: white;
   line-height: 2;
 }
 
-footer a { color: #e34a5c; }
+footer a {
+  color: #e34a5c;
+}
 
 @media(max-width:850px) {
-  #menuBtn { display: block; }
+  #menuBtn {
+    display: block;
+  }
 
   nav {
     display: none;
@@ -284,26 +349,63 @@ footer a { color: #e34a5c; }
     background: white;
     padding: 20px;
     flex-direction: column;
+    align-items: stretch;
   }
 
-  nav.open { display: flex; }
+  nav.open {
+    display: flex;
+  }
 
   .hero {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 45px;
+    min-height: 540px;
   }
 
-  .leader-box { grid-template-columns: 1fr; }
-  .cards { grid-template-columns: repeat(2,1fr); }
+  .leader-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .constituencies {
+    grid-template-columns: repeat(2,1fr);
+  }
 }
 
-@media(max-width:480px) {
-  .brand h2 { font-size: 13px; }
-  .hero h1 { font-size: 43px; }
-  .cards { grid-template-columns: 1fr; }
-  .about h2, .district h2, .news h2, .join h2 {
-    font-size: 34px;
+@media(max-width:520px) {
+  .brand h2 {
+    font-size: 12px;
   }
+
+  .hero h1 {
+    font-size: 46px;
   }
-    
+
+  .constituencies,
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .leader-card {
+    min-height: 230px;
+  }
+
+  .leader-card img {
+    width: 40%;
+  }
+
+  .leader-info {
+    padding: 15px;
+  }
+
+  .leader-info h3 {
+    font-size: 17px;
+  }
+
+  .heading h2,
+  .membership h2 {
+    font-size: 30px;
+  }
+
+  .news-card {
+    align-items: flex-start;
+    gap: 15px;
+  }
+}
